@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Last Minute Revision</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Last Minute Revision</h1>
+    </header>
+
+    <nav>
+        <button id="navUpload" onclick="showSection('uploadSection')">Upload PDF</button>
+        <button id="navSummary" onclick="showSection('summarySection')">View Summary</button>
+        <button id="navQuiz" onclick="showSection('quizSection')">Take Quiz</button>
+    </nav>
+
+    <div class="container">
+        <!-- Upload Section -->
+        <section id="uploadSection" class="section active">
+            <h2>Upload PDF</h2>
+            <input type="file" id="pdfInput" accept="application/pdf">
+            <button class="primary" onclick="processPDF()">Process PDF</button>
+            <div id="uploadFeedback"></div>
+        </section>
+
+        <!-- Summary Section -->
+        <section id="summarySection" class="section">
+            <h2>Summary</h2>
+            <div id="summaryText" class="summary-box"></div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quizSection" class="section">
+            <h2>Fill-in-the-Blanks Quiz</h2>
+            <div id="quizContainer"></div>
+        </section>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
